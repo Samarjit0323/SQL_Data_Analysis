@@ -1,0 +1,324 @@
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
+| test               |
++--------------------+
+5 rows in set (0.02 sec)
+
+mysql> CREATE DATABASE Bookstore;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| bookstore          |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
+| test               |
++--------------------+
+6 rows in set (0.00 sec)
+
+mysql> USE Bookstore;
+Database changed
+mysql> SHOW TABLES;
+Empty set (0.00 sec)
+
+mysql> CREATE TABLE Books (
+    -> book_id INTEGER PRIMARY KEY,
+    -> title TEXT,
+    -> genre TEXT,
+    -> price DECIMAL(6,2),
+    -> stock INTEGER
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE Customers (
+    -> customer_id INTEGER PRIMARY KEY,
+    -> name TEXT,
+    -> city 
+    -> TEXT,
+    -> signup_date DATE
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE Orders (
+    -> order_id INTEGER PRIMARY KEY,
+    -> customer_id INTEGER,
+    -> book_id INTEGER,
+    -> quantity INTEGER,
+    -> order_date DATE,
+    -> FOREIGN KEY(customer_id) REFERENCES Customers(customer_id),
+    -> FOREIGN KEY(book_id) REFERENCES Books(book_id)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE MarketingSpend (
+    -> spend_id INTEGER PRIMARY KEY,
+    -> customer_id INTEGER,
+    -> spend_amount DECIMAL(7,2),
+    -> FOREIGN KEY(customer_id) REFERENCES Customers(customer_id)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> SHOW TABLES;
++---------------------+
+| Tables_in_bookstore |
++---------------------+
+| books               |
+| customers           |
+| marketingspend      |
+| orders              |
++---------------------+
+4 rows in set (0.00 sec)
+
+mysql> INSERT INTO Books VALUES
+    -> (1, 'Data Science 101', 'Education', 29.99, 100),
+    -> (2, 'The Art of SQL', 'Technology', 34.50, 50),
+    -> (3, 'Mystery at the Bookstore', 'Fiction', 15.00, 20),
+    -> (4, 'Learn Python the Hard Way', 'Education', 40.00, 30),
+    -> (5, 'Fantasy World Chronicles', 'Fantasy', 22.50, 10);
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Customers VALUES
+    -> (1, 'Alice', 'New York', '2023-01-10'),
+    -> (2, 'Bob', 'San Francisco', '2023-03-15'),
+    -> (3, 'Charlie', 'Austin', '2023-06-20'),
+    -> (4, 'Diana', 'New York', '2024-01-10'),
+    -> (5, 'Evan', 'Chicago', '2024-04-05');
+Query OK, 5 rows affected (0.00 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO Orders VALUES
+    -> (1, 1, 1, 2, '2024-06-01'),
+    -> (2, 2, 2, 1, '2024-06-02'),
+    -> (3, 1, 3, 1, '2024-06-03'),
+    -> (4, 3, 1, 3, '2024-06-04'),
+    -> (5, 4, 5, 2, '2024-06-04'),
+    -> (6, 5, 2, 2, '2024-06-05'),
+    -> (7, 2, 4, 1, '2024-06-05'),
+    -> (8, 1, 1, 1, '2024-06-06');
+Query OK, 8 rows affected (0.00 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> INSERT INTO MarketingSpend VALUES
+    -> (1, 1, 50.00),
+    -> (2, 2, 75.00),
+    -> (3, 3, 40.00),
+    -> (4, 4, 60.00),
+    -> (5, 5, 35.00);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Books;
++---------+---------------------------+------------+-------+-------+
+| book_id | title                     | genre      | price | stock |
++---------+---------------------------+------------+-------+-------+
+|       1 | Data Science 101          | Education  | 29.99 |   100 |
+|       2 | The Art of SQL            | Technology | 34.50 |    50 |
+|       3 | Mystery at the Bookstore  | Fiction    | 15.00 |    20 |
+|       4 | Learn Python the Hard Way | Education  | 40.00 |    30 |
+|       5 | Fantasy World Chronicles  | Fantasy    | 22.50 |    10 |
++---------+---------------------------+------------+-------+-------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Customers;
++-------------+---------+---------------+-------------+
+| customer_id | name    | city          | signup_date |
++-------------+---------+---------------+-------------+
+|           1 | Alice   | New York      | 2023-01-10  |
+|           2 | Bob     | San Francisco | 2023-03-15  |
+|           3 | Charlie | Austin        | 2023-06-20  |
+|           4 | Diana   | New York      | 2024-01-10  |
+|           5 | Evan    | Chicago       | 2024-04-05  |
++-------------+---------+---------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Orders;
++----------+-------------+---------+----------+------------+
+| order_id | customer_id | book_id | quantity | order_date |
++----------+-------------+---------+----------+------------+
+|        1 |           1 |       1 |        2 | 2024-06-01 |
+|        2 |           2 |       2 |        1 | 2024-06-02 |
+|        3 |           1 |       3 |        1 | 2024-06-03 |
+|        4 |           3 |       1 |        3 | 2024-06-04 |
+|        5 |           4 |       5 |        2 | 2024-06-04 |
+|        6 |           5 |       2 |        2 | 2024-06-05 |
+|        7 |           2 |       4 |        1 | 2024-06-05 |
+|        8 |           1 |       1 |        1 | 2024-06-06 |
++----------+-------------+---------+----------+------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT * FROM MarketingSpend;
++----------+-------------+--------------+
+| spend_id | customer_id | spend_amount |
++----------+-------------+--------------+
+|        1 |           1 |        50.00 |
+|        2 |           2 |        75.00 |
+|        3 |           3 |        40.00 |
+|        4 |           4 |        60.00 |
+|        5 |           5 |        35.00 |
++----------+-------------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT Books.title, SUM(Orders.quantity) AS total_units_sold, SUM(Orders.quantity*books.price) AS total_revenue FROM Orders JOIN Books ON Orders.book_id=Books.book_id GROUP BY Books.title ORDER BY total_revenue DESC;
++---------------------------+------------------+---------------+
+| title                     | total_units_sold | total_revenue |
++---------------------------+------------------+---------------+
+| Data Science 101          |                6 |        179.94 |
+| The Art of SQL            |                3 |        103.50 |
+| Fantasy World Chronicles  |                2 |         45.00 |
+| Learn Python the Hard Way |                1 |         40.00 |
+| Mystery at the Bookstore  |                1 |         15.00 |
++---------------------------+------------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT title,stock
+    -> FROM Books
+    -> WHERE stocks<15;
+ERROR 1054 (42S22): Unknown column 'stocks' in 'where clause'
+mysql> SELECT title,stock
+    -> FROM Books
+    -> WHERE stock<15;
++--------------------------+-------+
+| title                    | stock |
++--------------------------+-------+
+| Fantasy World Chronicles |    10 |
++--------------------------+-------+
+1 row in set (0.00 sec)
+
+mysql> WITH customer_metrics AS (
+    -> SELECT c.customer_id, c.name,
+    -> MAX(order_date) AS last_order,
+    -> COUNT(o.order_id) AS frequency,
+    -> SUM(o.quantity*b.price) AS monetary
+    -> FROM Customers c
+    -> JOIN Orders o ON c.customer_id=o.customer_id
+    -> JOIN Books b ON o.book_id=b.book_id
+    -> GROUP BY c.customer_id
+    -> )
+    -> SELECT *,
+    -> DATEDIFF('2024-07-01',last_order) AS recency_days
+    -> FROM customer_metrics;
++-------------+---------+------------+-----------+----------+--------------+
+| customer_id | name    | last_order | frequency | monetary | recency_days |
++-------------+---------+------------+-----------+----------+--------------+
+|           1 | Alice   | 2024-06-06 |         3 |   104.97 |           25 |
+|           2 | Bob     | 2024-06-05 |         2 |    74.50 |           26 |
+|           3 | Charlie | 2024-06-04 |         1 |    89.97 |           27 |
+|           4 | Diana   | 2024-06-04 |         1 |    45.00 |           27 |
+|           5 | Evan    | 2024-06-05 |         1 |    69.00 |           26 |
++-------------+---------+------------+-----------+----------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> WITH customer_spend AS (
+    -> SELECT o.customer_id,
+    -> SUM(o.quantity*b.price) AS total_revenue
+    -> FROM Orders o
+    -> JOIN Books b ON o.book_id=b.book_id
+    -> 
+    -> GROUP BY o.customer_id
+    -> )
+    -> SELECT 
+    -> c.customer_id,c.name, ms.spend_amount,cs.total_revenue,
+    -> (cs.total_revenue-ms.spend_amount) AS profit
+    -> FROM Customers c
+    -> JOIN MarketingSpend ms ON c.customer_id=ms.customer_id
+    -> JOIN customer_spend cs ON c.customer_id=cs.customer_id;
++-------------+---------+--------------+---------------+--------+
+| customer_id | name    | spend_amount | total_revenue | profit |
++-------------+---------+--------------+---------------+--------+
+|           1 | Alice   |        50.00 |        104.97 |  54.97 |
+|           2 | Bob     |        75.00 |         74.50 |  -0.50 |
+|           3 | Charlie |        40.00 |         89.97 |  49.97 |
+|           4 | Diana   |        60.00 |         45.00 | -15.00 |
+|           5 | Evan    |        35.00 |         69.00 |  34.00 |
++-------------+---------+--------------+---------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT 
+    -> DATE_FORMAT(order_date,"%Y-%m") AS month,
+    -> SUM(quantity*b.price) AS total_revenue
+    -> FROM Orders o
+    -> JOIN Books b ON o.book_id=b.book_id
+    -> GROUP BY month
+    -> ORDER BY month;
++---------+---------------+
+| month   | total_revenue |
++---------+---------------+
+| 2024-06 |        383.44 |
++---------+---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT 
+    -> c.customer_id, c.name, COUNT(DISTINCT o.order_id) AS total_orders
+    -> FROM Customers c
+    -> JOIN Orders o ON c.customer_id=o.customer_id
+    -> GROUP BY c.customer_id
+    -> HAVING total_orders>1;
++-------------+-------+--------------+
+| customer_id | name  | total_orders |
++-------------+-------+--------------+
+|           1 | Alice |            3 |
+|           2 | Bob   |            2 |
++-------------+-------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT 
+    -> ROUND(SUM(quantity*b.price)*1.0/COUNT(DISTINCT o.order_id)) AS avg_order_value
+    -> FROM Orders o
+    -> JOIN Books b ON o.book_id=b.book_id;
++-----------------+
+| avg_order_value |
++-----------------+
+|              48 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT 
+    -> o1.book_id AS book1,
+    -> o2.book_id AS book2,
+    -> COUNT(*) AS times_bought_together
+    -> FROM Orders o1
+    -> JOIN Orders o2
+    -> ON o1.customer_id=o2.customer_id AND o1.order_id!=o2.order_id
+    -> WHERE o1.book_id<o2.book_id
+    -> GROUP BY book1,book2
+    -> ORDER BY times_bought_together DESC
+    -> LIMIT 10;
++-------+-------+-----------------------+
+| book1 | book2 | times_bought_together |
++-------+-------+-----------------------+
+|     1 |     3 |                     2 |
+|     2 |     4 |                     1 |
++-------+-------+-----------------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT c.customer_id, c.name,
+    -> MAX(o.order_date) AS last_purchase,
+    -> ROUND(DATEDIFF('2025-07-01',MAX(o.order_date))) AS days_since_last_purchase
+    -> FROM Customers c
+    -> JOIN Orders o ON c.customer_id=o.customer_id
+    -> GROUP BY c.customer_id
+    -> HAVING days_since_last_purchase>365;
++-------------+---------+---------------+--------------------------+
+| customer_id | name    | last_purchase | days_since_last_purchase |
++-------------+---------+---------------+--------------------------+
+|           1 | Alice   | 2024-06-06    |                      390 |
+|           2 | Bob     | 2024-06-05    |                      391 |
+|           3 | Charlie | 2024-06-04    |                      392 |
+|           4 | Diana   | 2024-06-04    |                      392 |
+|           5 | Evan    | 2024-06-05    |                      391 |
++-------------+---------+---------------+--------------------------+
+5 rows in set (0.00 sec)
+
+mysql> exit;
